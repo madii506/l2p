@@ -1,5 +1,5 @@
 // L2P docs: the living background, the contents highlight, and Try buttons that call the real API.
-import { startField } from './field.js';
+import { startField } from './field.js?v=5';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 startField($('#field'), { reduced });

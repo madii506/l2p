@@ -1,10 +1,10 @@
 // L2P page: the layer rail, the pinned stack, live chain data, and the working tools (trace, ghost wallets, hops
 // through NEAR Intents and Zcash, launches through PumpPortal, trades and earn through Jupiter).
-import * as Sol from './sol.js';
-import * as WS from './connect.js';
-import { startStack } from './stack.js';
-import { startField } from './field.js';
-import { drawTrace } from './graph.js';
+import * as Sol from './sol.js?v=5';
+import * as WS from './connect.js?v=5';
+import { startStack } from './stack.js?v=5';
+import { startField } from './field.js?v=5';
+import { drawTrace } from './graph.js?v=5';
 
 // The coin's address and links. Empty until $L2P exists; set ca here and in the pinned post at the same moment.
 const CONFIG = { ca: '', x: '', keeper: '' };
@@ -35,8 +35,8 @@ const say = (el, text, kind = '') => { el.textContent = text || ''; el.className
 const pInt = v => { const n = Number(String(v || '').replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
 
 // ---------------------------------------------------------------- motion: field, stack, reveals, smooth scroll
-startField($('#field'), { reduced });
 const ORDER_IDS = ['H', ...[...document.querySelectorAll('section.layer')].map(s => s.id), 'E'];
+const field = startField($('#field'), { reduced, order: ORDER_IDS });
 const stack = startStack($('#stack'), { reduced, order: ORDER_IDS });
 
 function split(el) {
@@ -69,6 +69,22 @@ $$('.rv, [data-split]').forEach(el => io.observe(el));
 // a sweep, so anchor jumps never leave anything hidden
 const sweep = () => $$('.rv:not(.vis), [data-split]:not(.vis)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .95) el.classList.add('vis'); });
 
+// cascade indices for groups, so their items arrive one after another
+$$('.tape,.basket,.flow,.faq').forEach(g => [...g.children].forEach((c, k) => c.style.setProperty('--k', Math.min(k, 12))));
+$$('.words').forEach(g => [...g.children].forEach((c, k) => c.style.setProperty('--k', Math.min(k >> 1, 14))));
+$$('.pts').forEach(g => [...g.children].forEach((c, k) => c.style.setProperty('--d', (k % 4) * 90 + 'ms')));
+$$('.limits').forEach(g => [...g.children].forEach((c, k) => { c.style.setProperty('--k', k); c.style.setProperty('--d', (k % 2) * 90 + 'ms'); }));
+$$('.duo .coin').forEach((c, k) => c.style.setProperty('--d', k * 120 + 'ms'));
+const stagger = el => { if (el) [...el.children].forEach((c, k) => c.style.setProperty('--k', Math.min(k, 14))); };
+// a scan line passes down each layer the first time it comes into view
+const scanIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('scan'); scanIo.unobserve(e.target); } }), { threshold: .12 });
+if (!reduced) $$('section.layer').forEach(s => scanIo.observe(s));
+// the hop flow lights its steps in turn while it is on screen
+const flowEl = $('.flow'); let flowK = -1, flowT = 0, flowOn = false;
+if (flowEl && !reduced) {
+  new IntersectionObserver(es => { flowOn = es[0].isIntersecting; }).observe(flowEl);
+  flowT = setInterval(() => { if (!flowOn || document.hidden) return; const items = [...flowEl.children]; flowK = (flowK + 1) % items.length; items.forEach((c, k) => c.classList.toggle('on', k === flowK)); }, 1900);
+}
 const sections = [$('#top'), ...$$('section.layer'), $('#end')];
 const railLinks = $$('#depth a');
 const names = ['Layer to Privacy', ...railLinks.map(a => a.querySelector('b').textContent), 'Layer to Privacy'];
@@ -80,7 +96,8 @@ function spy() {
     const r = sections[i].getBoundingClientRect();
     if (r.top <= mid) { idx = i; frac = Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height))); }
   }
-  stack.set(idx + Math.min(.999, Math.max(0, (frac - .5) / .5)));   // each layer's scene holds while you read it, then morphs
+  const sp = idx + Math.min(.999, Math.max(0, (frac - .5) / .5));   // each layer's scene holds while you read it, then morphs
+  stack.set(sp); if (field && field.set) field.set(sp);
   if (idx !== lastIdx) {
     lastIdx = idx;
     railLinks.forEach((a, k) => a.classList.toggle('on', k === idx - 1));
@@ -127,6 +144,7 @@ requestAnimationFrame(() => { $('#top').classList.add('vis'); $$('#top .rv').for
 function tick(el, to, fmt) {
   if (!el || to == null || !isFinite(to)) return;
   const from = Number(el.dataset.v || 0), t0 = performance.now(), d = from ? 600 : 900;
+  if (from && from !== to && el.parentElement && !reduced) { const c = el.parentElement; c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1100); }
   el.dataset.v = to;
   const step = now => { const u = Math.min(1, (now - t0) / d), e = 1 - (1 - u) ** 3; el.innerHTML = fmt(from + (to - from) * e); if (u < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
@@ -285,7 +303,7 @@ $('#traceForm').addEventListener('submit', async e => {
       ...t.trail.map((h, k) => `<div class="hop"><i>${k + 1}</i><div class="w"><a href="${Sol.solscan(h.from, 'account')}" target="_blank" rel="noopener">${esc(h.from)}</a><small>sent ${sol(h.lamports)} SOL to ${Sol.short(h.to)} · ${when(h.t)}</small></div><div class="v"><a href="${Sol.solscan(h.sig)}" target="_blank" rel="noopener">tx</a></div></div>`)].join('')
       + (t.trail.length ? '' : `<p class="small" style="margin-top:12px">${t.more ? 'The first funding lies further back than the newest 1,000 transactions.' : 'No incoming SOL transfer found in what was read.'}</p>`);
     $('#tracePeers').innerHTML = t.peers.length ? t.peers.slice(0, 8).map(p => `<div class="hop"><i>${p.n}</i><div class="w"><a href="${Sol.solscan(p.addr, 'account')}" target="_blank" rel="noopener">${esc(p.addr)}</a><small>${p.in ? sol(p.in) + ' SOL in' : ''}${p.in && p.out ? ' · ' : ''}${p.out ? sol(p.out) + ' SOL out' : ''}</small></div><div class="v">${p.n} tx</div></div>`).join('') : '<p class="small" style="margin-top:12px">No plain SOL transfers in the transactions read.</p>';
-    $('#traceOut').hidden = false; stack.pulse();
+    $('#traceOut').hidden = false; stack.pulse(); stagger($('#traceTrail')); stagger($('#tracePeers'));
     if (graphCtl) graphCtl.destroy();
     graphCtl = drawTrace($('#traceGraph'), t, w, { reduced, onPick: a => { $('#traceIn').value = a; $('#traceForm').requestSubmit(); } });
   } catch (err) { say(m, err.message, 'warn'); }
@@ -329,7 +347,7 @@ $('#linkForm').addEventListener('submit', async e => {
     r.sharedFunders.forEach(f => rows.push(`<div class="hop"><i>F</i><div class="w"><a href="${Sol.solscan(f, 'account')}" target="_blank" rel="noopener">${esc(f)}</a><small>In both funding trails</small></div><div class="v"></div></div>`));
     r.sharedPeers.forEach(q => rows.push(`<div class="hop"><i>${q.a + q.b}</i><div class="w"><a href="${Sol.solscan(q.addr, 'account')}" target="_blank" rel="noopener">${esc(q.addr)}</a><small>${q.a} tx with A · ${q.b} tx with B</small></div><div class="v"></div></div>`));
     $('#linkList').innerHTML = rows.join('') + `<p class="small" style="margin-top:12px">Read: ${num(r.a.sigs)}${r.a.more ? '+' : ''} transactions of A, ${num(r.b.sigs)}${r.b.more ? '+' : ''} of B; the newest 40 of each in full, and three funding hops back.</p>`;
-    $('#linkOut').hidden = false; stack.pulse();
+    $('#linkOut').hidden = false; stack.pulse(); stagger($('#linkList'));
   } catch (err) { say(m, err.message, 'warn'); }
 });
 $('#linkMine').addEventListener('click', () => {
