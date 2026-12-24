@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L2P docs</title>
+<meta name="description" content="How every layer of L2P works: ghost wallets, hops through NEAR Intents and Zcash, launches, trades, earn, trace, and the API behind them.">
+<meta name="theme-color" content="#0a0908">
+<meta property="og:title" content="L2P docs">
+<meta property="og:description" content="How every layer of L2P works, with the exact requests it makes.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/disp-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/l2p.css?v=2">
+</head>
+<body class="docs">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<aside class="dnav" aria-label="Docs contents">
+  <a class="brand" href="/"><img src="/favicon.svg" alt=""><b>L2P</b><span>docs</span></a>
+  <p class="g">Start</p>
+  <a href="#overview">Overview</a>
+  <a href="#where">What runs where</a>
+  <p class="g">Layers</p>
+  <a href="#ghost">Ghost wallets</a>
+  <a href="#hop">The hop</a>
+  <a href="#monero">Monero</a>
+  <a href="#launch">Launch</a>
+  <a href="#trade">Trade</a>
+  <a href="#earn">Earn</a>
+  <a href="#trace">Trace</a>
+  <a href="#link">Link check</a>
+  <a href="#receive">Receive</a>
+  <a href="#ring">Ring of 16</a>
+  <a href="#chains">Live chains</a>
+  <a href="#coin">$L2P</a>
+  <p class="g">Reference</p>
+  <a href="#api">API</a>
+  <a href="#security">Security</a>
+  <a href="#sources">Sources</a>
+  <a class="back" href="/">← Back to the layers</a>
+</aside>
+
+<header class="dtop"><a class="brand" href="/"><img src="/favicon.svg" alt=""><b>L2P</b><span>docs</span></a><a class="btn sm" href="/">The layers</a></header>
+
+<main>
+  <header class="dhead">
+    <p class="kick"><i></i>L2P · docs</p>
+    <h1>How every layer <em>works.</em></h1>
+    <p class="lede">Every tool on L2P is a short chain of public services and a signature made in your browser. This page lists each one: what is sent, to whom, what comes back, and what anyone watching the chain would see.</p>
+    <p class="dmeta">13 min read · written for the build of 24 December 2026</p>
+  </header>
+
+  <section class="dsec" id="overview">
+    <p class="eb">01 / Overview</p>
+    <h2>One rule: the link is the leak.</h2>
+    <p>Solana is a public ledger. A wallet has no name, but every transfer into it and out of it is readable forever, so <b>the first link to a wallet you already use names it</b>. Trading terminals read those links in real time: who funded a creator wallet, which wallets bought in the same block, which wallets move together.</p>
+    <p>L2P does not hide transactions. It gives you wallets that have no history (<b>ghosts</b>), a way to fund them that leaves no direct transfer from you (<b>hops</b> through NEAR Intents and, if you want the strongest version, through Zcash's shielded pool), and the tools to <b>launch, trade and earn</b> from them. You can also read any wallet the way a terminal does (<b>trace</b>).</p>
+    <div class="call"><b>Where to start.</b> Make a ghost (L1), get a quote for a direct hop into it (L2), then trace the ghost (L0) after the hop lands: the funding trail should end at a NEAR Intents deposit address, not at you. Then run the link check on your main wallet and the ghost.</div>
+  </section>
+
+  <section class="dsec" id="where">
+    <p class="eb">02 / What runs where</p>
+    <h2>Keys in the browser, relays on the server.</h2>
+    <table class="tbl">
+      <thead><tr><th>Step</th><th>Runs in</th><th>Sees your key?</th></tr></thead>
+      <tbody>
+        <tr><td>Making a ghost keypair</td><td>Your browser (tweetnacl, Ed25519)</td><td>Only your browser</td></tr>
+        <tr><td>Signing any ghost transaction</td><td>Your browser</td><td>Only your browser</td></tr>
+        <tr><td>Paying a hop from your main wallet</td><td>Your wallet app (Phantom, Solflare, Backpack, any Wallet Standard wallet)</td><td>Only your wallet</td></tr>
+        <tr><td>Quotes, status, prices, chain heights</td><td>The L2P server, relaying public APIs</td><td>No</td></tr>
+        <tr><td>Building launch and swap transactions</td><td>PumpPortal and Jupiter, through the L2P server</td><td>No: they return an unsigned transaction</td></tr>
+        <tr><td>Sending a signed transaction</td><td>The L2P server, relaying to a Solana RPC</td><td>No: it carries signatures, not keys</td></tr>
+        <tr><td>Watching for a Solana Pay payment</td><td>Your browser, asking the relay about a random reference key</td><td>No</td></tr>
+        <tr><td>The ring game, the coin card, the payment code</td><td>Your browser only</td><td>No</td></tr>
+      </tbody>
+    </table>
+    <p>The page's Content Security Policy lets it talk to its own server only (<code>connect-src 'self'</code>), so a script cannot quietly send anything elsewhere.</p>
+  </section>
+
+  <section class="dsec" id="ghost">
+    <p class="eb">03 / Ghost wallets · L1</p>
+    <h2>A keypair with no past.</h2>
+    <p>A ghost is a fresh Ed25519 keypair from <code>nacl.sign.keyPair()</code>. Its public key, in base58, is a normal Solana address. It is stored in this browser's local storage under <code>l2p:ghosts</code> and nowhere else.</p>
+    <h3>The key file</h3>
+    <p><b>Key file</b> downloads <code>l2p-ghost-&lt;first six characters&gt;.json</code>: a JSON array of 64 numbers, the same format as the Solana CLI's <code>id.json</code>. It imports back into L2P, into the Solana CLI, and into wallets that accept that format. Anyone holding the file holds the wallet.</p>
+    <h3>Signing</h3>
+    <p>Transfers from a ghost are built byte by byte in <code>sol.js</code> (a legacy message with one System Program transfer), signed with <code>nacl.sign.detached</code>, and sent as base64 through <code>sendTransaction</code>. Transactions built by Jupiter or PumpPortal are signed in place: the page finds the ghost's signer slot in the serialized message and writes the signature there. Both paths were checked byte for byte against <code>@solana/web3.js</code>.</p>
+    <div class="call"><b>Rule of thumb.</b> One ghost per job. A ghost that launches, buys and holds becomes a wallet with a past, and terminals will follow it.</div>
+  </section>
+
+  <section class="dsec" id="hop">
+    <p class="eb">04 / The hop · L2</p>
+    <h2>A stranger pays the ghost.</h2>
+    <p>Hops use <b>NEAR Intents 1Click</b>. You ask for a quote; for a real hop the quote carries a one-time <b>deposit address</b>. You pay that address, and a solver (a market maker competing to fill the swap) pays the recipient from its own funds. On chain your wallet pays one address and the ghost is paid by a different one.</p>
+    <h3>The quote request</h3>
+<pre>POST https://1click.chaindefuser.com/v0/quote
+{
+  "dry": false,                       // true while you only look at the price
+  "swapType": "EXACT_INPUT",
+  "slippageTolerance": 100,           // basis points: 1%
+  "originAsset": "nep141:sol.omft.near",
+  "destinationAsset": "nep141:sol.omft.near",   // or nep141:zec.omft.near
+  "amount": "500000000",              // lamports
+  "depositType": "ORIGIN_CHAIN",
+  "refundTo": "&lt;your wallet&gt;",  "refundType": "ORIGIN_CHAIN",
+  "recipient": "&lt;the ghost&gt;",   "recipientType": "DESTINATION_CHAIN",
+  "deadline": "&lt;now + 2 hours&gt;",
+  "quoteWaitingTimeMs": 3000
+}</pre>
+    <p>After your wallet pays, the page posts the transaction hash to <code>/v0/deposit/submit</code> so the deposit is picked up sooner, then reads <code>/v0/status?depositAddress=…</code> every five seconds until it says <code>SUCCESS</code>, <code>REFUNDED</code> or <code>FAILED</code>.</p>
+    <h3>The routes</h3>
+    <table class="tbl">
+      <thead><tr><th>Route</th><th>Legs</th><th>Quoted time, 24 Dec 2026</th></tr></thead>
+      <tbody>
+        <tr><td>Direct hop</td><td>SOL from your wallet → SOL to the ghost</td><td>about 17 s for 0.2 SOL</td></tr>
+        <tr><td>Zcash hop</td><td>Leg one: SOL → ZEC at your own shielded address. Leg two, when you choose: ZEC from your Zcash wallet → SOL to the ghost</td><td>about 137 s for 0.2 SOL to ZEC; about 454 s for 1 ZEC to SOL</td></tr>
+        <tr><td>Exit to Zcash</td><td>The ghost pays a SOL → ZEC deposit address; ZEC arrives at your shielded address</td><td>about 137 s</td></tr>
+        <tr><td>Monero hop</td><td>Not live, see below</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p><b>Why the Zcash hop is stronger.</b> On a direct hop, NEAR Intents and the solver see both ends. With Zcash in the middle, leg one ends in the shielded pool and leg two starts from it, at a time and in an amount you pick. The two Solana transfers have nothing in common but the pool. Use a shielded address (<code>u1…</code> or <code>zs1…</code>); a <code>t1…</code> address is public like Bitcoin and joins the two legs again.</p>
+    <p class="small">Route cost on the page is computed from the quote itself: one minus dollars out over dollars in. Quotes move with the market, so starting a hop always asks for a fresh one.</p>
+  </section>
+
+  <section class="dsec" id="monero">
+    <p class="eb">05 / Monero</p>
+    <h2>Why there is no Monero button yet.</h2>
+    <p>A keyless route into Monero does not exist on the rails L2P uses. The 1Click token list read on 24 December 2026 had 235 tokens and no XMR. The only Monero on Solana, wrapped XMR (<code>WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp</code>), is an ordinary SPL token: every balance and transfer is as public as SOL, so holding it hides nothing. Search results also show several fake "Monero" tokens next to it.</p>
+    <p>The Monero route switches on when a route exists that ends in a real Monero address. Until then the page says so instead of routing you through something that only looks private.</p>
+  </section>
+
+  <section class="dsec" id="launch">
+    <p class="eb">06 / Launch · L4</p>
+    <h2>The creator is a ghost.</h2>
+    <p>Launches go to pump.fun through PumpPortal's local transaction API. The page makes the mint keypair itself, asks PumpPortal to build the create transaction, signs it with the ghost and the mint, and sends it.</p>
+<pre>POST https://pumpportal.fun/api/trade-local
+{
+  "publicKey": "&lt;the ghost&gt;",
+  "action": "create",
+  "mint": "&lt;new mint, made in the page&gt;",
+  "tokenMetadata": { "name": "…", "symbol": "…", "uri": "&lt;metadata URL&gt;" },
+  "denominatedInSol": "true",
+  "amount": 0.05,                  // the dev buy, in SOL
+  "slippage": 10,
+  "priorityFee": 0.0005,
+  "pool": "pump"
+}</pre>
+    <h3>Metadata that cannot change</h3>
+    <p>The metadata URL is <code>/api/l2p?a=m&amp;n=&lt;name&gt;&amp;s=&lt;ticker&gt;&amp;i=&lt;image&gt;&amp;d=&lt;description&gt;</code>. Every field is in the URL itself, so the JSON it serves can never change after launch. On-chain metadata URIs are capped at 200 characters, so the description is shortened to fit. With no image URL, the coin gets a picture drawn on the server from its ticker: the layer stack with the top plate tinted by a hash of the symbol.</p>
+    <p class="small">The page checks that the ghost holds the dev buy plus 0.02 SOL before it asks for a transaction. PumpPortal answers "Bad Request" for wallets without enough SOL. L2P adds no fee to a launch.</p>
+  </section>
+
+  <section class="dsec" id="trade">
+    <p class="eb">07 / Trade · L5</p>
+    <h2>Two builders, one signer.</h2>
+    <p>Swaps are quoted by <b>Jupiter</b> (<code>/swap/v1/quote</code>, 1.5% slippage, intermediate tokens restricted to liquid ones) and built by <code>/swap/v1/swap</code> with SOL wrapping, a dynamic compute limit and a priority fee capped at 0.001 SOL. Coins still on the pump.fun curve, which Jupiter cannot route yet, trade through PumpPortal's <code>buy</code> and <code>sell</code> actions with 10% slippage. Either way the ghost signs in the page and the server only relays the signed bytes.</p>
+    <p>Sells read the ghost's token balance with <code>getTokenAccountsByOwner</code> and sell a percentage of it.</p>
+  </section>
+
+  <section class="dsec" id="earn">
+    <p class="eb">08 / Earn · L6</p>
+    <h2>The board, with every mint.</h2>
+    <p>Prices and liquidity come from Jupiter's token API and refresh every 90 seconds. These are the exact mints L2P quotes; anything else with a similar name is not on the board.</p>
+    <div class="tw">
+    <table class="tbl mints">
+      <thead><tr><th>Asset</th><th>Token</th><th>Kind</th><th>Mint</th></tr></thead>
+      <tbody>
+        <tr><td>S&amp;P 500</td><td>SPYx</td><td>xStock</td><td><code>XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W</code></td></tr>
+        <tr><td>Nasdaq 100</td><td>QQQx</td><td>xStock</td><td><code>Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ</code></td></tr>
+        <tr><td>NVIDIA</td><td>NVDAx</td><td>xStock</td><td><code>Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh</code></td></tr>
+        <tr><td>Tesla</td><td>TSLAx</td><td>xStock</td><td><code>XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB</code></td></tr>
+        <tr><td>SpaceX</td><td>SPCXx</td><td>xStock</td><td><code>Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8</code></td></tr>
+        <tr><td>Alphabet</td><td>GOOGLx</td><td>xStock</td><td><code>XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN</code></td></tr>
+        <tr><td>Meta</td><td>METAx</td><td>xStock</td><td><code>Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu</code></td></tr>
+        <tr><td>Circle</td><td>CRCLx</td><td>xStock</td><td><code>XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1</code></td></tr>
+        <tr><td>OpenAI</td><td>PreStocks</td><td>Pre-IPO</td><td><code>PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF</code></td></tr>
+        <tr><td>Anthropic</td><td>PreStocks</td><td>Pre-IPO</td><td><code>Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw</code></td></tr>
+        <tr><td>Anduril</td><td>PreStocks</td><td>Pre-IPO</td><td><code>PresTj4Yc2bAR197Er7wz4UUKSfqt6FryBEdAriBoQB</code></td></tr>
+        <tr><td>Neuralink</td><td>PreStocks</td><td>Pre-IPO</td><td><code>PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S</code></td></tr>
+        <tr><td>Polymarket</td><td>PreStocks</td><td>Pre-IPO</td><td><code>Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP</code></td></tr>
+        <tr><td>SpaceX</td><td>PreStocks</td><td>Pre-IPO</td><td><code>PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh</code></td></tr>
+        <tr><td>US Dollar Yield</td><td>USDY</td><td>Yield (Ondo)</td><td><code>A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small">Issuers set who may hold these tokens and can pause or freeze them; none are offered to US persons. A pre-IPO token tracks a private company and is not a share on its cap table. L2P shows prices and routes swaps; it does not issue, hold or recommend any of them.</p>
+  </section>
+
+  <section class="dsec" id="trace">
+    <p class="eb">09 / Trace · L0</p>
+    <h2>Read a wallet like a terminal does.</h2>
+    <ol class="dl">
+      <li><b>History.</b> <code>getSignaturesForAddress</code> with a limit of 1,000 gives the count, the first and the last activity.</li>
+      <li><b>Linked wallets.</b> The newest 40 successful transactions are read in full (<code>getTransaction</code>, parsed, inner instructions included). Every plain SOL transfer to or from the wallet adds to that counterparty's count and totals.</li>
+      <li><b>Funding trail.</b> For the wallet's oldest transactions, the first incoming SOL transfer names the funder. The same step repeats on the funder, up to three hops back.</li>
+    </ol>
+    <p>A wallet with 1,000 or more transactions is usually an exchange, a bot or a busy trader; its oldest transactions are past the window, so the trail stops there and the page says so. Only SOL transfers are counted: token transfers, swaps and program calls link wallets too, so a clean trace is a floor, not a proof.</p>
+  </section>
+
+  <section class="dsec" id="link">
+    <p class="eb">10 / Link check · L0</p>
+    <h2>Two wallets, compared the way a cluster tool would.</h2>
+    <p>Both wallets are read exactly like a trace: the history count, the newest 40 transactions in full, and three funding hops back. Then they are compared four ways.</p>
+    <table class="tbl">
+      <thead><tr><th>Check</th><th>What counts</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Direct transfer</td><td>A plain SOL transfer between A and B in either wallet's newest 40 transactions</td><td>Linked</td></tr>
+        <tr><td>Funding</td><td>A appears in B's funding trail, or B in A's</td><td>Linked</td></tr>
+        <tr><td>Shared funder</td><td>The same wallet in both funding trails</td><td>Linked through a funder</td></tr>
+        <tr><td>Shared counterparties</td><td>Wallets both of them moved SOL with, the top 8 by count</td><td>They share counterparties</td></tr>
+      </tbody>
+    </table>
+    <p>Nothing found reads <b>No link found</b>. That is a good sign, not a proof: token transfers, swaps through the same pool, timing and amounts can still join two wallets, and an exchange's hot wallet shows up as a shared counterparty for millions of people. "Check my two newest ghosts" runs it on the last two ghosts you made, which is the check worth running before you use them side by side.</p>
+  </section>
+
+  <section class="dsec" id="receive">
+    <p class="eb">11 / Receive · L7</p>
+    <h2>A Solana Pay request into a ghost.</h2>
+    <p>The payment code is a Solana Pay transfer request. Wallets that support Solana Pay (Phantom, Solflare, Backpack and others) open it as a ready-made transfer.</p>
+<pre>solana:&lt;ghost&gt;?amount=0.5&amp;reference=&lt;random key&gt;&amp;label=Invoice%207
+       │          │            │                  └ optional, shown in the payer's wallet
+       │          │            └ a fresh public key made in the page
+       │          └ optional; without it the payer chooses
+       └ the ghost that receives</pre>
+    <h3>How the page knows you were paid</h3>
+    <p>The reference is a random public key whose private half is thrown away. A Solana Pay wallet adds it to the transfer as a read-only account, so the payment is the only transaction that ever mentions it. The page asks <code>getSignaturesForAddress(reference)</code> every five seconds, through the relay and with a limit of five, and stops after 30 minutes. Nobody has to tell it the payment happened.</p>
+    <p class="small">The code is drawn in your browser with qrcode-generator (MIT) at error-correction level Q, which leaves room for the mark in the middle. Requests are SOL only: a USDC request would need the ghost to hold a USDC token account first.</p>
+    <div class="call"><b>Then move it.</b> The payer now knows the ghost and can watch it. Send it on with Exit to Zcash (L2) and make a new ghost for the next payment.</div>
+  </section>
+
+  <section class="dsec" id="ring">
+    <p class="eb">12 / Ring of 16 · L3</p>
+    <h2>The game, and the real algorithm behind it.</h2>
+    <p>Since the August 2022 upgrade, every Monero input is signed with a ring of 16 outputs: the real one and 15 decoys. The wallet picks decoys by age. It draws <code>x</code> from a gamma distribution with shape 19.28 and rate 1.61, takes <code>e<sup>x</sup></code> as an age in seconds, and picks an output that old. Outputs younger than ten blocks, about twenty minutes, are still locked and never chosen.</p>
+    <p>The game in L3 runs that same draw in your browser for all 16 tiles, the real one included, and limits ages to the RingCT era (from January 2017). Because the real spend comes from the same curve, nothing in the ages gives it away, and your hit rate drifts toward one in sixteen, 6.25%. It is a simulation: no chain data is read.</p>
+    <p class="small">Why the curve matters: a 2018 study found that in early Monero transactions, when decoys were picked uniformly, the newest ring member was usually the real spend. Monero's wallet has drawn decoys from a gamma distribution fitted to real spending ever since.</p>
+  </section>
+
+  <section class="dsec" id="chains">
+    <p class="eb">13 / Live chains</p>
+    <h2>What the live numbers are.</h2>
+    <table class="tbl">
+      <thead><tr><th>Number</th><th>How it is read</th></tr></thead>
+      <tbody>
+        <tr><td>Zcash and Monero block, mined … ago</td><td>Blockchair stats: the best block's height and its own timestamp. The timer counts from that timestamp, so it is true of that block even if a newer one landed since the last read.</td></tr>
+        <tr><td>Block targets</td><td>Zcash aims for a block every 75 seconds (since the Blossom upgrade, December 2019); Monero every 120 seconds. The ring around the timer fills toward the target.</td></tr>
+        <tr><td>Transactions in 24 h, mempool</td><td>Blockchair stats for each chain.</td></tr>
+        <tr><td>Solana TPS</td><td><code>getRecentPerformanceSamples(1)</code>: transactions in the latest sample divided by its length, about 60 seconds. Most Solana transactions are validator votes, so non-vote transactions are shown beside it.</td></tr>
+        <tr><td>Prices and 24h change</td><td>CoinGecko simple price for ZEC, XMR and SOL.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="dsec" id="coin">
+    <p class="eb">14 / $L2P · L8</p>
+    <h2>The coin, and what is not running yet.</h2>
+    <p>$L2P launches on pump.fun. Its creator wallet is the keeper: every hour it would swap the creator fees into SPYx, OpenAI PreStocks and USDY through Jupiter and send them to holders, split by balance, with nothing to claim. The keeper wallet and every payout transaction get listed on the page.</p>
+    <div class="call warn"><b>Not live.</b> There is no contract address yet, so nothing is collected and nobody is paid. The address appears on the site and in the pinned post at the same moment; anyone posting one before that is not L2P.</div>
+  </section>
+
+  <section class="dsec" id="api">
+    <p class="eb">15 / API</p>
+    <h2>Every request the page can make.</h2>
+    <p>One function, <code>/api/l2p?a=&lt;action&gt;</code>. It holds no keys and keeps no database; the only state is a few short caches: prices for 30 seconds, Zcash and Monero stats for 90, Solana for 15 and the asset board for 55.</p>
+    <div class="tw">
+    <table class="tbl api">
+      <thead><tr><th>Action</th><th>Method</th><th>What it does</th><th>Upstream</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><code>net</code></td><td>GET</td><td>ZEC, XMR and SOL prices with 24h change; Zcash and Monero height, block time, 24h transactions and mempool; Solana slot and TPS</td><td>CoinGecko, Blockchair, Solana RPC</td><td><button class="btn sm" data-try="net">Try</button></td></tr>
+        <tr><td><code>assets</code></td><td>GET</td><td>The earn board: 15 mints with price and liquidity</td><td>Jupiter tokens</td><td><button class="btn sm" data-try="assets">Try</button></td></tr>
+        <tr><td><code>search&amp;q=</code></td><td>GET</td><td>Token lookup by name, ticker or mint</td><td>Jupiter tokens</td><td><button class="btn sm" data-try="search&amp;q=zcash">Try</button></td></tr>
+        <tr><td><code>img&amp;s=</code></td><td>GET</td><td>A coin picture drawn from a ticker, PNG</td><td>None</td><td><button class="btn sm" data-try="img&amp;s=L2P" data-img>Try</button></td></tr>
+        <tr><td><code>m&amp;n=&amp;s=&amp;i=&amp;d=</code></td><td>GET</td><td>Coin metadata JSON from the URL's own fields</td><td>None</td><td></td></tr>
+        <tr><td><code>trace&amp;w=</code></td><td>GET</td><td>History count, linked wallets, funding trail</td><td>Solana RPC</td><td></td></tr>
+        <tr><td><code>link&amp;w1=&amp;w2=</code></td><td>GET</td><td>Two traces compared: direct transfer, funding, shared funders, shared counterparties</td><td>Solana RPC</td><td></td></tr>
+        <tr><td><code>quote</code></td><td>POST</td><td>A 1Click quote for <code>sol-sol</code>, <code>sol-zec</code> or <code>zec-sol</code></td><td>NEAR Intents</td><td></td></tr>
+        <tr><td><code>status&amp;d=</code></td><td>GET</td><td>The state of a deposit address</td><td>NEAR Intents</td><td></td></tr>
+        <tr><td><code>submit</code></td><td>POST</td><td>Tells 1Click which transaction paid a deposit</td><td>NEAR Intents</td><td></td></tr>
+        <tr><td><code>rpc</code></td><td>POST</td><td>Relays nine methods only: getBalance, getLatestBlockhash, sendTransaction, getSignatureStatuses, getTokenAccountsByOwner, getAccountInfo, getSlot, getMultipleAccounts, and getSignaturesForAddress with at most 20 results</td><td>Solana RPC</td><td></td></tr>
+        <tr><td><code>trade</code></td><td>POST</td><td>An unsigned pump.fun create, buy or sell</td><td>PumpPortal</td><td></td></tr>
+        <tr><td><code>jq</code> · <code>jswap</code></td><td>GET · POST</td><td>A swap quote, then an unsigned swap transaction</td><td>Jupiter</td><td></td></tr>
+        <tr><td><code>icon&amp;u=</code></td><td>GET</td><td>Token icons through the server, so your browser never calls the icon host</td><td>The icon's host, https only</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tryout" id="tryOut" hidden><div class="th"><b id="tryName">—</b><span id="tryMs"></span></div><pre id="tryPre"></pre><img id="tryImg" alt="" hidden></div>
+  </section>
+
+  <section class="dsec" id="security">
+    <p class="eb">16 / Security</p>
+    <h2>What L2P can and cannot see.</h2>
+    <table class="tbl">
+      <thead><tr><th>It cannot</th><th>Because</th></tr></thead>
+      <tbody>
+        <tr><td>Read or move a ghost</td><td>Keys never leave the page; the server receives signed transactions only</td></tr>
+        <tr><td>Move your main wallet's funds</td><td>Your wallet app signs one transfer to the deposit address you approve, and nothing else</td></tr>
+        <tr><td>Change a launched coin's metadata</td><td>Every metadata field lives in the URL written on chain</td></tr>
+        <tr><td>Redirect a payment meant for your ghost</td><td>The Solana Pay link names the ghost itself; the page only watches a reference key</td></tr>
+        <tr><td>Send your data to a third party from the page</td><td>CSP <code>connect-src 'self'</code>, <code>script-src 'self'</code>, no cookies, no analytics, <code>Referrer-Policy: no-referrer</code></td></tr>
+      </tbody>
+    </table>
+    <h3>What it can see</h3>
+    <p>Like any website, the server sees your IP address and the requests you make: the addresses you trace or quote, the amounts you ask about, and the signed transactions it relays (which are public the moment they land). NEAR Intents sees both ends of a direct hop. Use a VPN or Tor if your IP matters to you, and prefer the Zcash route when it should be nobody's business who funded the ghost.</p>
+  </section>
+
+  <section class="dsec" id="sources">
+    <p class="eb">17 / Sources</p>
+    <h2>Where every number comes from.</h2>
+    <table class="tbl">
+      <thead><tr><th>Number</th><th>Source</th><th>Refresh</th></tr></thead>
+      <tbody>
+        <tr><td>ZEC, XMR, SOL prices</td><td>CoinGecko simple price</td><td>30 s</td></tr>
+        <tr><td>Zcash and Monero blocks, 24h transactions, mempool</td><td>Blockchair stats</td><td>90 s</td></tr>
+        <tr><td>Solana slot and TPS</td><td>Solana RPC</td><td>15 s</td></tr>
+        <tr><td>Balances, history, payments</td><td>Solana RPC (publicnode, then mainnet-beta)</td><td>On request</td></tr>
+        <tr><td>Hop quotes, deposit addresses, status</td><td>NEAR Intents 1Click</td><td>On request</td></tr>
+        <tr><td>Stocks, pre-IPO, yield, token search</td><td>Jupiter</td><td>90 s</td></tr>
+        <tr><td>Launch and curve trades</td><td>PumpPortal</td><td>On request</td></tr>
+      </tbody>
+    </table>
+    <p class="small">A dash on the page means there is no number, not zero. L2P is not affiliated with Zcash, Monero, Solana, pump.fun, NEAR, Jupiter, PumpPortal, Backed, Ondo or any token issuer named here.</p>
+    <div class="ctas"><a class="btn pri" href="/#ghost"><span class="dot"></span>Make a ghost wallet</a><a class="btn" href="/#hop">Plan a hop</a></div>
+  </section>
+</main>
+<script type="module" src="/assets/js/docs.js?v=1"></script>
+</body>
+</html>

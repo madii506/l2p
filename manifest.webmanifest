@@ -1,0 +1,1 @@
+{ "name": "L2P", "short_name": "L2P", "description": "Layer to Privacy", "start_url": "/", "display": "standalone", "background_color": "#0a0908", "theme_color": "#0a0908", "icons": [{ "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }

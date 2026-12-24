@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L2P</title>
+<meta name="description" content="Layer to Privacy. Launch, trade and earn on Solana from wallets nobody can link to you, shielded through Zcash and Monero.">
+<meta name="theme-color" content="#0a0908">
+<meta property="og:title" content="L2P · Layer to Privacy">
+<meta property="og:description" content="Launch, trade and earn on Solana from wallets nobody can link to you. Shielded through Zcash and Monero.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/disp-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/l2p.css?v=3">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<canvas id="stack" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<aside class="rail" aria-label="Layers">
+  <a class="brand" href="#top"><img src="/favicon.svg" alt=""><b>L2P</b></a>
+  <ol class="depth" id="depth">
+    <i class="bar" id="depthBar"></i>
+    <li><a href="#public"><span>L0</span><b>Public</b></a></li>
+    <li><a href="#ghost"><span>L1</span><b>Ghost</b></a></li>
+    <li><a href="#hop"><span>L2</span><b>Hop</b></a></li>
+    <li><a href="#shields"><span>L3</span><b>Shields</b></a></li>
+    <li><a href="#launch"><span>L4</span><b>Launch</b></a></li>
+    <li><a href="#trade"><span>L5</span><b>Trade</b></a></li>
+    <li><a href="#earn"><span>L6</span><b>Earn</b></a></li>
+    <li><a href="#receive"><span>L7</span><b>Receive</b></a></li>
+    <li><a href="#token"><span>L8</span><b>$L2P</b></a></li>
+    <li><a href="#limits"><span>L9</span><b>Limits</b></a></li>
+    <li><a href="#words"><span>A</span><b>Words</b></a></li>
+  </ol>
+  <a class="rdocs" href="/docs"><span>↗</span>Docs</a>
+  <div class="live" id="railLive" aria-live="polite"><div><i></i><span>Zcash</span><b>—</b></div><div><i></i><span>Monero</span><b>—</b></div><div><i></i><span>Solana</span><b>—</b></div></div>
+</aside>
+
+<div class="wchip" id="wchip"><button class="btn sm" type="button" id="wConnect"><span class="dot"></span>Connect wallet</button><div class="wmenu" id="wMenu" hidden></div></div>
+
+<button class="mhead" id="mhead" type="button" aria-label="Open the layers"><img src="/favicon.svg" alt=""><b>L2P</b><span id="mLayer">Layer to Privacy</span></button>
+<nav class="menu" id="menu" hidden aria-label="Layers"></nav>
+
+<main id="main">
+
+<section id="top" class="hero">
+  <p class="kick rv"><i></i>Layer to Privacy · on Solana</p>
+  <h1 data-split>Layer to <em>Privacy.</em></h1>
+  <p class="lede rv" style="--d:120ms">Every Solana wallet is a public diary. L2P gives you a layer under it: <b>launch, trade, earn and get paid from wallets nobody can link to you</b>, with the link broken through <b>Zcash</b> and <b>Monero</b>.</p>
+  <div class="ctas rv" style="--d:200ms">
+    <a class="btn pri" href="#ghost"><span class="dot"></span>Make a ghost wallet</a>
+    <a class="btn" href="#public">Trace any wallet</a>
+  </div>
+  <div class="tape rv" style="--d:280ms" id="tape">
+    <div class="z"><span>ZEC</span><b id="tZec">—</b></div>
+    <div class="x"><span>XMR</span><b id="tXmr">—</b></div>
+    <div><span>SOL</span><b id="tSol">—</b></div>
+    <div class="z"><span>Zcash block</span><b id="tZh">—</b></div>
+    <div class="x"><span>Monero block</span><b id="tXh">—</b></div>
+    <div><span>Solana TPS</span><b id="tTps">—</b></div>
+  </div>
+  <div class="scroll rv" style="--d:360ms"><i></i>Go down a layer</div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="mrow mlive"><div class="mtrack" id="mLive"><span>Reading the chains</span></div></div>
+  <div class="mrow mbig"><div class="mtrack"><span>Ghost wallets</span><span class="o">Zcash hop</span><span>Ring of 16</span><span class="o">Shielded notes</span><span>Stealth addresses</span><span class="o">No trusted setup</span><span>Viewing keys</span><span class="o">Unlinkability</span><span>Ghost wallets</span><span class="o">Zcash hop</span><span>Ring of 16</span><span class="o">Shielded notes</span><span>Stealth addresses</span><span class="o">No trusted setup</span><span>Viewing keys</span><span class="o">Unlinkability</span></div></div>
+</div>
+
+<!-- L0 -->
+<section id="public" class="layer" data-l="0">
+  <span class="bignum" aria-hidden="true">L0</span>
+  <div class="lh rv"><span class="ln">L0</span><span class="lt">The public layer</span><span class="lx"></span><span class="lk">hides <b>nothing</b></span></div>
+  <h2 data-split>Every wallet is a <em>diary.</em></h2>
+  <p class="lead2 rv">On Solana, every transfer, swap and launch is written to a ledger anyone can read, forever. Nobody needs your name. They only need <b>one link</b> between your wallets, and the rest of your history comes with it.</p>
+  <div class="body rv">
+    <p>Analytics tools and trading terminals build those links automatically. Within seconds of a pump.fun launch, terminals show who funded the creator wallet, what else it launched, which wallets bought in the same block, and when the dev sells. Copy-traders follow wallets that win. Anyone can do it with a free explorer.</p>
+  </div>
+  <ol class="pts">
+    <li class="rv"><b>Funding</b><span>Who sent a wallet its first SOL. The strongest link there is, and the first thing anyone checks.</span></li>
+    <li class="rv"><b>Timing</b><span>Actions seconds apart across wallets, like a buy that lands in the same block as a launch.</span></li>
+    <li class="rv"><b>Amounts</b><span>The same odd number moving through wallets: send 1.337 SOL, receive 1.337 SOL a minute later.</span></li>
+    <li class="rv"><b>Counterparties</b><span>The same exchange deposit address, the same bridge, the same friends. Overlap is identity.</span></li>
+  </ol>
+  <div class="tool rv" id="toolTrace">
+    <div class="th"><b>Trace a wallet</b><span>Live from Solana mainnet</span></div>
+    <div class="tb">
+      <form class="row" id="traceForm" autocomplete="off">
+        <input class="in" id="traceIn" spellcheck="false" autocapitalize="off" placeholder="Any Solana address" aria-label="Solana address">
+        <button class="btn pri" type="submit">Trace</button>
+      </form>
+      <p class="msg" id="traceMsg"></p>
+      <div id="traceOut" hidden>
+        <canvas class="tgraph" id="traceGraph" aria-label="The traced wallet, its funding trail and the wallets it moved SOL with"></canvas>
+        <p class="small tgl"><i class="me"></i>Traced wallet <i class="fu"></i>Funding trail <i class="pe"></i>Moved SOL with · tap a wallet to trace it</p>
+        <dl class="kv" id="traceKv"></dl>
+        <p class="small" style="margin:18px 0 0">Funding trail, newest first</p>
+        <div class="trail" id="traceTrail"></div>
+        <p class="small" style="margin:18px 0 0">Wallets it moved SOL with most, in its last transactions</p>
+        <div class="trail" id="tracePeers"></div>
+      </div>
+    </div>
+  </div>
+  <p class="small rv">The trace reads the newest 1,000 signatures of the address and the transactions that funded it. It runs on public data only; nothing you trace is stored.</p>
+  <div class="tool rv" id="toolLink">
+    <div class="th"><b>Link check</b><span>Are two wallets connected?</span></div>
+    <div class="tb">
+      <form id="linkForm" autocomplete="off">
+        <div class="grid2">
+          <input class="in" id="linkA" spellcheck="false" autocapitalize="off" placeholder="Wallet A" aria-label="Wallet A">
+          <input class="in" id="linkB" spellcheck="false" autocapitalize="off" placeholder="Wallet B" aria-label="Wallet B">
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn pri" type="submit">Check the link</button><button class="btn" type="button" id="linkMine">Check my two newest ghosts</button></div>
+      </form>
+      <p class="msg" id="linkMsg"></p>
+      <div id="linkOut" hidden>
+        <div class="verdict" id="linkVerdict"></div>
+        <div class="lpair" id="linkPair"></div>
+        <div class="trail" id="linkList"></div>
+      </div>
+    </div>
+  </div>
+  <p class="small rv">It reads both wallets the way the trace does and looks for a direct SOL transfer between them, a shared funder within three hops, and wallets both of them moved SOL with. Finding nothing is a good sign, not a proof: token transfers and timing can still link them.</p>
+</section>
+
+<!-- L1 -->
+<section id="ghost" class="layer" data-l="1">
+  <span class="bignum" aria-hidden="true">L1</span>
+  <div class="lh rv"><span class="ln">L1</span><span class="lt">Ghost wallets</span><span class="lx"></span><span class="lk">hides <b>your history</b></span></div>
+  <h2 data-split>A wallet with <em>no past.</em></h2>
+  <p class="lead2 rv">A ghost wallet is a brand-new Solana keypair, made in this browser with tweetnacl. It has no history, so it links to nothing. <b>Its private key never leaves this page</b>: it lives in this browser's storage and in the key file you download.</p>
+  <div class="body rv">
+    <p>A fresh wallet only stays clean until it is funded. Send it SOL from your main wallet and the two are linked for good, in public. That is why the next layer exists: fund ghosts through a hop, never directly.</p>
+    <p>Use one ghost per job. One to launch, one to buy, one to hold. Ghosts are free to make and cost nothing to keep, so there is no reason to reuse one.</p>
+  </div>
+  <div class="tool rv" id="toolGhost">
+    <div class="th"><b>Your ghosts</b><span id="ghostCount">In this browser</span></div>
+    <div class="tb">
+      <div class="row" style="margin-bottom:16px">
+        <button class="btn pri" type="button" id="ghostNew"><span class="dot"></span>New ghost wallet</button>
+        <label class="btn" for="ghostFile" style="cursor:pointer">Import a key file</label>
+        <input type="file" id="ghostFile" accept=".json,application/json" hidden>
+      </div>
+      <div class="ghosts" id="ghostList"></div>
+      <div id="sendBox" hidden>
+        <label class="f">Send SOL from <span id="sendFrom"></span></label>
+        <div class="grid2">
+          <input class="in" id="sendTo" spellcheck="false" placeholder="To address">
+          <input class="in" id="sendAmt" inputmode="decimal" placeholder="Amount in SOL">
+        </div>
+        <div class="row" style="margin-top:10px"><button class="btn pri" type="button" id="sendGo">Sign and send</button><button class="btn" type="button" id="sendX">Cancel</button></div>
+      </div>
+      <p class="msg" id="ghostMsg"></p>
+      <p class="note"><b>Keys are yours alone.</b> L2P has no copy. Clear this browser or lose the key file and the wallet is gone, with whatever is in it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- L2 -->
+<section id="hop" class="layer" data-l="2">
+  <span class="bignum" aria-hidden="true">L2</span>
+  <div class="lh rv"><span class="ln">L2</span><span class="lt">The hop</span><span class="lx"></span><span class="lk">hides <b>the link</b></span></div>
+  <h2 data-split>Break the <em>link.</em></h2>
+  <p class="lead2 rv">A hop puts something unrelated between your main wallet and a ghost. L2P routes through <b>NEAR Intents</b>: you pay a one-time deposit address, and a solver delivers the other side from its own funds. On chain, your wallet pays a stranger and the ghost is paid by a different stranger.</p>
+  <div class="tool rv" id="toolHop">
+    <div class="th"><b>Hop builder</b><span id="hopState">Live quotes from NEAR Intents</span></div>
+    <div class="tb">
+      <div class="routes" id="routes">
+        <button class="route on" type="button" data-r="direct"><b>Direct hop</b><span>SOL in, SOL out to a ghost. About 20 seconds.</span></button>
+        <button class="route" type="button" data-r="zcash"><b>Zcash hop</b><span>Through your own shielded Zcash wallet, in two legs.</span></button>
+        <button class="route" type="button" data-r="exit"><b>Exit to Zcash</b><span>From a ghost into ZEC at your shielded address.</span></button>
+        <button class="route off" type="button" data-r="monero"><em>Not live</em><b>Monero hop</b><span>Waiting on a keyless XMR route.</span></button>
+      </div>
+      <div id="hopForm">
+        <div class="grid2">
+          <div><label class="f">Amount (SOL)</label><input class="in" id="hopAmt" inputmode="decimal" placeholder="0.5"></div>
+          <div><label class="f" id="hopGhostL">To ghost</label><select class="in" id="hopGhost"></select></div>
+        </div>
+        <div id="zField" hidden><label class="f">Your Zcash address (shielded wallet)</label><input class="in" id="hopZec" spellcheck="false" placeholder="u1… or t1… from your Zcash wallet"></div>
+        <div class="row" style="margin-top:14px"><button class="btn" type="button" id="hopQuote">Get a live quote</button><button class="btn pri" type="button" id="hopStart" disabled>Start the hop</button></div>
+        <div class="out" id="hopOut"></div>
+        <div class="rmap" id="hopMap" hidden></div>
+        <ol class="steps" id="hopSteps"></ol>
+        <p class="msg" id="hopMsg"></p>
+      </div>
+      <div id="moneroNote" hidden class="note"><b>Monero is not wired in yet.</b> NEAR Intents carries native ZEC but not XMR, and every XMR swap service we found needs an account key. L2P will not fake a route. The Monero layer goes live the day a route can be tested end to end; until then, use the Zcash hop.</div>
+    </div>
+  </div>
+  <div class="body rv">
+    <p><b>Direct hop.</b> One swap, SOL to SOL, to a different recipient. It breaks the public link: nobody reading Solana sees your wallet pay the ghost. NEAR Intents and the solver can see both ends, so it hides you from the crowd, not from the route.</p>
+    <p><b>Zcash hop.</b> Two legs with the shielded pool in the middle. Leg one swaps SOL into ZEC at your own Zcash wallet. Leg two sends ZEC from that wallet to a fresh deposit address and lands SOL in a ghost. While the ZEC sits shielded, sender, receiver and amount are encrypted, so even the route sees two unrelated swaps. Wait between legs and change the amount.</p>
+    <p><b>Exit.</b> The same road runs backwards: send from a ghost into ZEC at your shielded address, and the trail ends inside Zcash's shielded pool, where nobody can follow it.</p>
+  </div>
+  <div class="flow rv">
+    <div><i>01</i><b>Main wallet</b><span>Pays a one-time deposit address. Nothing else.</span></div>
+    <div><i>02</i><b>NEAR Intents</b><span>A solver fills the swap from its own inventory.</span></div>
+    <div><i>03</i><b>Shielded pool</b><span>Zcash hop only: the ZEC rests where nobody can read it.</span></div>
+    <div><i>04</i><b>Ghost wallet</b><span>Receives SOL from a solver it never met.</span></div>
+  </div>
+</section>
+
+<!-- L3 -->
+<section id="shields" class="layer" data-l="3">
+  <span class="bignum" aria-hidden="true">L3</span>
+  <div class="lh rv"><span class="ln">L3</span><span class="lt">The two shields</span><span class="lx"></span><span class="lk">hides <b>the note · the crowd</b></span></div>
+  <h2 data-split>Zcash hides the <em>note.</em> Monero hides the <em>crowd.</em></h2>
+  <p class="lead2 rv">The two oldest privacy coins solve the same problem in opposite ways. Zcash proves a payment is valid without showing it. Monero shows every payment, but hides yours among decoys nobody can tell apart.</p>
+  <div class="duo">
+    <div class="coin z rv">
+      <h3><i></i>Zcash</h3>
+      <p>Live since 28 October 2016. Shielded transactions use zk-SNARKs: a short proof that the inputs exist and add up, while sender, receiver, amount and memo stay encrypted.</p>
+      <p>The current pool, Orchard, arrived with NU5 in May 2022 and runs on Halo 2, which needs no trusted setup. The block reward halved to 1.5625 ZEC in November 2024. Unified addresses (u1…) send to it by default. Transparent addresses (t1…) are public, like Bitcoin's.</p>
+      <p>A viewing key lets you show your history to someone, an accountant or an auditor, without giving them the power to spend.</p>
+      <div class="blk z" id="zBlk"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="arc" cx="22" cy="22" r="19" pathLength="100"/></svg><div><b>Zcash block <em id="zH">—</em></b><span id="zAgo">—</span><small>A block every 75 s on average</small></div></div>
+      <dl class="kv" id="zKv"><dt>Supply cap</dt><dd>21,000,000 ZEC</dd><dt>Block reward</dt><dd>1.5625 ZEC</dd><dt>Tx, 24 h</dt><dd id="zTx">—</dd><dt>Mempool</dt><dd id="zMp">—</dd><dt>Price</dt><dd id="zP">—</dd></dl>
+    </div>
+    <div class="coin x rv" style="--d:120ms">
+      <h3><i></i>Monero</h3>
+      <p>Live since 18 April 2014, private by default. Every input is signed with a ring signature that mixes it with 15 decoys pulled from the chain, so any of 16 could be the real spend.</p>
+      <p>Every payment goes to a one-time stealth address, so nobody can see who was paid. RingCT hides the amounts, and Dandelion++ hides which node a transaction came from.</p>
+      <p>A view key lets someone see the payments you received without being able to spend them. Mining runs on RandomX, built for ordinary CPUs.</p>
+      <div class="blk x" id="xBlk"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="arc" cx="22" cy="22" r="19" pathLength="100"/></svg><div><b>Monero block <em id="xH">—</em></b><span id="xAgo">—</span><small>A block every 2 minutes on average</small></div></div>
+      <dl class="kv" id="xKv"><dt>Ring size</dt><dd>16 (Aug 2022)</dd><dt>Tail emission</dt><dd>0.6 XMR a block</dd><dt>Tx, 24 h</dt><dd id="xTx">—</dd><dt>Mempool</dt><dd id="xMp">—</dd><dt>Price</dt><dd id="xP">—</dd></dl>
+    </div>
+  </div>
+  <div class="body rv">
+    <p><b>Why both.</b> Zcash's privacy is as strong as its math and only covers coins that sit in the shielded pool. Monero's privacy is on for every coin, every time, but it is a crowd: the bigger and busier the crowd, the better you hide. Between them they cover the two ways people get found: by what a transaction shows, and by who it could have been.</p>
+  </div>
+  <div class="tool rv" id="toolRing">
+    <div class="th"><b>Find the real spend</b><span>A simulated Monero ring</span></div>
+    <div class="tb">
+      <p class="small" style="margin:0 0 6px">Sixteen outputs, one of them really being spent. Their ages are drawn the way Monero's wallet picks decoys: a gamma distribution over the log of an output's age, shape 19.28, rate 1.61. The real one is drawn from the same curve. Pick it.</p>
+      <div class="ringb" id="ringBoard"><div class="rc"><b id="ringC">1 of 16</b><span id="ringT">is real</span></div></div>
+      <div class="row ringr"><button class="btn" type="button" id="ringNew">New ring</button><span class="rscore" id="ringScore">No picks yet. Chance alone finds it 6.25% of the time.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- L4 -->
+<section id="launch" class="layer" data-l="4">
+  <span class="bignum" aria-hidden="true">L4</span>
+  <div class="lh rv"><span class="ln">L4</span><span class="lt">Launch</span><span class="lx"></span><span class="lk">hides <b>the dev</b></span></div>
+  <h2 data-split>A coin with no dev <em>to doxx.</em></h2>
+  <p class="lead2 rv">On pump.fun the creator wallet is printed on every coin page and every terminal. Traders open it before they buy: <b>who funded it, what else it launched, when it sells.</b> Launch from a ghost wallet that came through a hop, and the creator is a wallet with no past.</p>
+  <div class="tool rv" id="toolLaunch">
+    <div class="th"><b>Launch from a ghost</b><span>pump.fun · through PumpPortal</span></div>
+    <div class="tb">
+      <div class="cprev" id="coinPrev">
+        <div class="cimg"><img id="cpImg" alt="" hidden><span id="cpGlyph">?</span></div>
+        <div class="cmeta"><b id="cpName">Your coin</b><span id="cpSym">$TICKER</span><p id="cpDesc">The description shows here as you type.</p>
+          <div class="ccre"><span>Creator</span><b id="cpCre">Pick a ghost below</b></div>
+          <div class="ccre"><span>Creator history</span><b id="cpHist">—</b></div>
+        </div>
+        <div class="stamp" id="cpStamp" hidden>No past</div>
+      </div>
+      <form id="launchForm" autocomplete="off">
+        <div class="grid2">
+          <div><label class="f">Name</label><input class="in" id="lName" maxlength="32" placeholder="Coin name"></div>
+          <div><label class="f">Ticker</label><input class="in" id="lSym" maxlength="10" placeholder="TICKER"></div>
+        </div>
+        <label class="f">Description</label><textarea class="in" id="lDesc" maxlength="140" placeholder="One line about the coin"></textarea>
+        <div class="grid2">
+          <div><label class="f">Image URL (optional)</label><input class="in" id="lImg" spellcheck="false" placeholder="https://…"></div>
+          <div><label class="f">Dev buy (SOL)</label><input class="in" id="lBuy" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <label class="f">Creator</label><select class="in" id="lGhost"></select>
+        <div class="row" style="margin-top:14px"><button class="btn pri" type="submit">Build, sign and launch</button></div>
+      </form>
+      <p class="msg" id="launchMsg"></p>
+      <div class="out" id="launchOut"></div>
+      <p class="small" style="margin-top:12px">No image? L2P draws one from the ticker. Metadata is served by L2P at a fixed address, so it can never change after launch. A launch costs the network fee plus your dev buy; L2P adds nothing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- L5 -->
+<section id="trade" class="layer" data-l="5">
+  <span class="bignum" aria-hidden="true">L5</span>
+  <div class="lh rv"><span class="ln">L5</span><span class="lt">Trade</span><span class="lx"></span><span class="lk">hides <b>the buyer</b></span></div>
+  <h2 data-split>Buy without a <em>shadow.</em></h2>
+  <p class="lead2 rv">Wallet trackers exist to copy whoever wins and to dump on whoever is slow. Trading from ghosts keeps your main wallet's record clean, and rotating ghosts keeps any one of them from becoming worth following.</p>
+  <div class="tool rv" id="toolTrade">
+    <div class="th"><b>Trade from a ghost</b><span>Jupiter · PumpPortal</span></div>
+    <div class="tb">
+      <form class="row" id="tokForm" autocomplete="off"><input class="in" id="tokIn" spellcheck="false" placeholder="Token mint or ticker"><button class="btn" type="submit">Look up</button></form>
+      <div class="out" id="tokOut"></div>
+      <div id="tradeBox" hidden>
+        <div class="tabs"><button class="chip on" type="button" data-side="buy">Buy</button><button class="chip" type="button" data-side="sell">Sell</button></div>
+        <div class="grid2">
+          <div><label class="f" id="tAmtL">Spend (SOL)</label><input class="in" id="tAmt" inputmode="decimal" placeholder="0.1"></div>
+          <div><label class="f">Ghost</label><select class="in" id="tGhost"></select></div>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="btn" type="button" id="tQuote">Quote</button><button class="btn pri" type="button" id="tGo" disabled>Sign and swap</button></div>
+        <div class="out" id="tQOut"></div>
+      </div>
+      <p class="msg" id="tradeMsg"></p>
+    </div>
+  </div>
+  <div class="body rv"><p>Swaps route through Jupiter, which finds the best path across Solana's markets, including pump.fun coins that have graduated. Coins still on the bonding curve trade through PumpPortal. Every transaction is built by those services, signed here by the ghost key, and sent straight to Solana.</p></div>
+</section>
+
+<!-- L6 -->
+<section id="earn" class="layer" data-l="6">
+  <span class="bignum" aria-hidden="true">L6</span>
+  <div class="lh rv"><span class="ln">L6</span><span class="lt">Earn</span><span class="lx"></span><span class="lk">hides <b>the holder</b></span></div>
+  <h2 data-split>Own the real world, <em>privately.</em></h2>
+  <p class="lead2 rv">Solana now carries tokenized stocks, pre-IPO exposure and dollar yield. Hold them in a ghost wallet and your portfolio is nobody's business: <b>stocks, pre-IPO shares and yield, live from Jupiter.</b></p>
+  <div class="tool rv" id="toolEarn">
+    <div class="th"><b>The board</b><span id="earnState">Prices from Jupiter</span></div>
+    <div class="tb">
+      <div class="tabs" id="earnTabs"><button class="chip on" type="button" data-k="stock">Stocks</button><button class="chip" type="button" data-k="pre">Pre-IPO</button><button class="chip" type="button" data-k="yield">Yield</button></div>
+      <div class="assets" id="assets"></div>
+      <div id="earnBuy" hidden>
+        <label class="f">Buy <span id="eName"></span> with SOL from a ghost</label>
+        <div class="grid2"><input class="in" id="eAmt" inputmode="decimal" placeholder="Amount in SOL"><select class="in" id="eGhost"></select></div>
+        <div class="row" style="margin-top:12px"><button class="btn" type="button" id="eQuote">Quote</button><button class="btn pri" type="button" id="eGo" disabled>Sign and buy</button></div>
+        <div class="out" id="eOut"></div>
+      </div>
+      <p class="msg" id="earnMsg"></p>
+    </div>
+  </div>
+  <div class="body rv">
+    <p><b>Stocks.</b> xStocks are tokens backed one to one by shares held by their issuer, Backed Finance, and trade around the clock on Solana. <b>Pre-IPO.</b> PreStocks track private companies before they list: OpenAI, Anthropic, Anduril, Neuralink and more. A pre-IPO token is not a share on the company's cap table; read the issuer's terms. <b>Yield.</b> Ondo's USDY is a dollar token backed by short-term US Treasuries and bank deposits; the yield shows up as a rising price.</p>
+    <p class="small">None of these are offered to US persons, and their issuers can pause or freeze them. L2P shows them and routes swaps; it does not issue, hold or recommend anything.</p>
+  </div>
+</section>
+
+<!-- L7 -->
+<section id="receive" class="layer" data-l="7">
+  <span class="bignum" aria-hidden="true">L7</span>
+  <div class="lh rv"><span class="ln">L7</span><span class="lt">Receive</span><span class="lx"></span><span class="lk">hides <b>where it lands</b></span></div>
+  <h2 data-split>Get paid without a <em>trail.</em></h2>
+  <p class="lead2 rv">Give out a ghost, never your wallet. The payer scans a Solana Pay code that points at a fresh ghost, the money lands there, and from there it can exit to Zcash. <b>The payer learns an address with no past and no future.</b></p>
+  <div class="tool rv" id="toolRecv">
+    <div class="th"><b>Payment request</b><span>Solana Pay · SOL</span></div>
+    <div class="tb">
+      <div class="grid2">
+        <div><label class="f">Into ghost</label><select class="in" id="rGhost"></select></div>
+        <div><label class="f">Amount in SOL (optional)</label><input class="in" id="rAmt" inputmode="decimal" placeholder="The payer chooses"></div>
+      </div>
+      <label class="f">Label (optional, shown in the payer's wallet)</label><input class="in" id="rLabel" maxlength="40" placeholder="Invoice, tip, order…">
+      <div class="row" style="margin-top:14px"><button class="btn pri" type="button" id="rMake">Make the request</button></div>
+      <div class="recv" id="rOut" hidden>
+        <div class="qr"><canvas id="rQr" width="264" height="264" aria-label="Solana Pay code"></canvas><i class="scan"></i></div>
+        <div class="ri">
+          <dl class="kv" id="rKv"></dl>
+          <div class="row" style="margin-top:12px"><button class="btn sm" type="button" id="rCopy">Copy link</button><button class="btn sm" type="button" id="rCopyA">Copy address</button><a class="btn sm" id="rOpen" href="#">Open in wallet</a></div>
+          <div class="wait" id="rWait"><i></i><span id="rWaitT">Waiting for the payment</span></div>
+          <div class="row" id="rNext" hidden style="margin-top:12px"><a class="btn pri" href="#hop" id="rExit"><span class="dot"></span>Exit it to Zcash</a></div>
+        </div>
+      </div>
+      <p class="msg" id="rMsg"></p>
+    </div>
+  </div>
+  <div class="body rv">
+    <p><b>How it works.</b> The code is a Solana Pay transfer request: <span class="mono">solana:&lt;ghost&gt;?amount=…&amp;reference=…&amp;label=…</span>. Phantom, Solflare, Backpack and other Solana Pay wallets open it as a ready transfer. The reference is a random key that the wallet adds to the payment, so this page finds the exact transaction on chain by itself and nobody has to tell it.</p>
+    <p><b>Then move it.</b> The payer now knows the ghost and can watch it. Send it on through the exit route in L2, and the trail ends inside Zcash's shielded pool. Make a new ghost for the next payment.</p>
+  </div>
+</section>
+
+<!-- L8 -->
+<section id="token" class="layer" data-l="8">
+  <span class="bignum" aria-hidden="true">L8</span>
+  <div class="lh rv"><span class="ln">L8</span><span class="lt">$L2P</span><span class="lx"></span><span class="lk">public <b>on purpose</b></span></div>
+  <h2 data-split>The layer's own <em>coin.</em></h2>
+  <p class="lead2 rv">$L2P launches on pump.fun. Its creator fees are meant for holders, <b>paid in the same assets as L6</b>: a stock, a pre-IPO share and dollar yield, bought with the fees and sent to holders every hour.</p>
+  <div class="ca rv"><div><b>Contract address</b><br><span>Posted here and in the pinned post at the same moment. Anyone posting one before that is not L2P.</span></div><span class="mono" id="caBox">not live</span></div>
+  <div class="basket rv" id="basket">
+    <div><span>Stock</span><b>SPYx</b><small id="bSpy">—</small></div>
+    <div><span>Pre-IPO</span><b>OpenAI</b><small id="bOai">—</small></div>
+    <div><span>Yield</span><b>USDY</b><small id="bUsdy">—</small></div>
+  </div>
+  <ol class="pts">
+    <li class="rv"><b>Fees in</b><span>Every trade of $L2P pays pump.fun's creator fee to the coin's creator wallet, which is the keeper.</span></li>
+    <li class="rv"><b>Basket bought</b><span>Each hour the keeper swaps the fees into SPYx, OpenAI PreStocks and USDY through Jupiter.</span></li>
+    <li class="rv"><b>Holders paid</b><span>Split by balance, sent straight to holder wallets. Nothing to claim, nothing to sign.</span></li>
+    <li class="rv"><b>Everything public</b><span>The keeper wallet and every payout transaction are listed here. A missed hour would show.</span></li>
+  </ol>
+  <p class="small rv">The keeper switches on with the coin. Until there is a contract address, nothing here pays anyone.</p>
+</section>
+
+<!-- L8 -->
+<section id="limits" class="layer" data-l="9">
+  <span class="bignum" aria-hidden="true">L9</span>
+  <div class="lh rv"><span class="ln">L9</span><span class="lt">Limits</span><span class="lx"></span><span class="lk">leaks <b>at the edges</b></span></div>
+  <h2 data-split>What a layer <em>can't</em> hide.</h2>
+  <p class="lead2 rv">Privacy fails at the edges, not in the math. These are the ways people still get found, and what to do about each.</p>
+  <div class="limits">
+    <div class="limit rv"><b>Timing</b><span>Hop 0.5 SOL and fund a ghost with 0.499 SOL twenty seconds later, and the two line up. Wait, and split amounts.</span></div>
+    <div class="limit rv"><b>Amounts</b><span>Round or odd numbers repeat across a hop. Send amounts that don't match what comes out.</span></div>
+    <div class="limit rv"><b>The route sees both ends</b><span>On a direct hop, NEAR Intents and the solver know both addresses. The Zcash hop removes that, as long as the ZEC rests shielded.</span></div>
+    <div class="limit rv"><b>Transparent ZEC</b><span>t1 addresses are public like Bitcoin. Only shielded funds (u1 and z addresses) are private.</span></div>
+    <div class="limit rv"><b>Exchanges</b><span>Withdraw from a KYC exchange straight to a ghost and it is tied to your passport. Hop first.</span></div>
+    <div class="limit rv"><b>Your IP</b><span>The servers you talk to, L2P's included, see your IP address. Use a VPN or Tor if that matters to you.</span></div>
+    <div class="limit rv"><b>This browser</b><span>Ghost keys live here. Anyone with this device and profile can use them. Download key files, then clear storage.</span></div>
+    <div class="limit rv"><b>The law</b><span>Privacy is legal in most places. Laundering and dodging sanctions are not. L2P is not for sanctioned people or dirty money.</span></div>
+  </div>
+</section>
+
+<!-- L9 -->
+<section id="words" class="layer" data-l="10">
+  <span class="bignum" aria-hidden="true">A</span>
+  <div class="lh rv"><span class="ln">A</span><span class="lt">Words and questions</span><span class="lx"></span><span class="lk">defines <b>17 words</b></span></div>
+  <h2 data-split>The <em>vocabulary.</em></h2>
+  <dl class="words rv">
+    <dt>Ghost wallet</dt><dd>A fresh Solana keypair made in your browser for one job, never funded straight from a wallet you use.</dd>
+    <dt>Hop</dt><dd>Any step that puts an unrelated party between two wallets, so the chain shows no direct transfer.</dd>
+    <dt>Deposit address</dt><dd>A one-time address NEAR Intents gives you for a single swap. You pay it; a solver pays the other side.</dd>
+    <dt>Solver</dt><dd>A market maker that competes to fill NEAR Intents swaps from its own funds on each chain.</dd>
+    <dt>Shielded pool</dt><dd>Zcash's encrypted set of notes. Inside it, sender, receiver and amount are hidden by zero-knowledge proofs.</dd>
+    <dt>Orchard</dt><dd>The newest shielded pool, live since NU5 in May 2022, built on Halo 2 with no trusted setup.</dd>
+    <dt>Unified address</dt><dd>A Zcash address starting with u1 that bundles receivers and sends to the shielded pool by default.</dd>
+    <dt>Viewing key</dt><dd>A key that lets someone read your Zcash or Monero history without any power to spend it.</dd>
+    <dt>Ring signature</dt><dd>Monero's signature that proves one of 16 inputs is spending, without saying which.</dd>
+    <dt>Decoy</dt><dd>One of the 15 other outputs in a Monero ring. Decoys are real past outputs, chosen to look like yours.</dd>
+    <dt>Stealth address</dt><dd>A one-time address Monero derives for each payment, so a public address never appears on chain.</dd>
+    <dt>RingCT</dt><dd>Monero's confidential transactions: amounts are hidden, yet the network can check nothing was created.</dd>
+    <dt>Unlinkability</dt><dd>Nobody can tell that two transactions or two wallets belong to the same person. The whole point.</dd>
+    <dt>Dust</dt><dd>Tiny amounts sent to a wallet to tag it and watch where it moves next. Never sweep dust into a ghost.</dd>
+    <dt>Funding trail</dt><dd>The wallet that first sent a wallet SOL, the wallet that funded that one, and so on back. Terminals read it first.</dd>
+    <dt>Solana Pay</dt><dd>The standard for payment links and codes on Solana. A wallet that scans one gets a ready-made transfer to approve.</dd>
+    <dt>Reference key</dt><dd>A random public key added to a Solana Pay payment, so the payment can be found on chain without anyone reporting it.</dd>
+  </dl>
+  <h2 data-split style="margin-top:80px">The obvious <em>questions.</em></h2>
+  <div class="faq rv">
+    <details><summary>Is L2P a mixer?</summary><p>No. L2P never pools or holds anyone's funds. It makes keys in your browser and routes your own swaps through NEAR Intents and your own Zcash wallet. Every transaction is yours, signed here, visible on its chain.</p></details>
+    <details><summary>Does L2P hold my keys?</summary><p>No. Ghost keys are made and kept in this browser. They are never sent anywhere. If you lose the browser data and the key file, nobody can recover the wallet, including us.</p></details>
+    <details><summary>What can L2P's server see?</summary><p>The requests you send through it: addresses you look up, quotes you ask for, transactions you broadcast, and your IP address. It stores none of it. The hosting provider keeps standard request logs.</p></details>
+    <details><summary>What does it cost?</summary><p>The fee in each NEAR Intents quote, Solana network fees and the price impact of your swaps. The quote shows the exact amount out before you start. L2P adds nothing on top.</p></details>
+    <details><summary>What if a hop fails?</summary><p>NEAR Intents refunds a swap it cannot fill to the refund address in the quote, after the quote's deadline. The hop builder shows the status the whole time.</p></details>
+    <details><summary>Why isn't Monero live?</summary><p>NEAR Intents carries native ZEC but not XMR, and every XMR swap service we checked needs an account key and has no way to test it from here. The Monero hop goes live when it can be run end to end. Until then, the Monero layer shows its live network only.</p></details>
+    <details><summary>Is this legal?</summary><p>Financial privacy is legal in most countries, and both Zcash and Monero are lawful to hold in most of them. Hiding stolen money or dodging sanctions is not, anywhere. You are responsible for following the law where you live.</p></details>
+    <details><summary>Does a clean link check prove two wallets are unlinked?</summary><p>No. It proves that the checks it runs found nothing: no direct SOL transfer, no shared funder within three hops, no shared counterparty in the newest 40 transactions. Token transfers, timing, amounts and off-chain data can still join wallets. Treat a clean result as the minimum, not the guarantee.</p></details>
+    <details><summary>Can a payer find me through a payment request?</summary><p>The payer sees the ghost the request points at, and can watch it. They do not see your main wallet unless the ghost later sends to it directly. Move what lands through the exit route to Zcash and use a new ghost for the next payment.</p></details>
+    <details><summary>Who is behind it?</summary><p>An independent team. L2P is not affiliated with Zcash, Monero, Solana, pump.fun, NEAR, Jupiter, PumpPortal, Backed, Ondo or any token issuer shown here.</p></details>
+  </div>
+</section>
+
+<div class="marq tail" aria-hidden="true">
+  <div class="mrow mbig rev"><div class="mtrack"><span>Launch</span><span class="o">Trade</span><span>Earn</span><span class="o">Receive</span><span>Hop</span><span class="o">Shield</span><span>Launch</span><span class="o">Trade</span><span>Earn</span><span class="o">Receive</span><span>Hop</span><span class="o">Shield</span></div></div>
+</div>
+
+<section class="end" id="end">
+  <h2 data-split>Go down a <em>layer.</em></h2>
+  <p class="lead2 rv" style="max-width:30em">Make a ghost. Hop into it through Zcash. Launch, trade and earn from it. Nobody sees it's you.</p>
+  <div class="ctas rv"><a class="btn pri" href="#ghost"><span class="dot"></span>Make a ghost wallet</a><a class="btn" href="#hop">Plan a hop</a><a class="btn" href="/docs">Read the docs</a></div>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/vendor/nacl-fast.min.js"></script>
+<script type="module" src="/assets/js/app.js?v=3"></script>
+</body>
+</html>
