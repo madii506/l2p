@@ -153,7 +153,7 @@ function marquee(n) {
   if (n.monero && n.monero.height) it.push(`<span><i class="x"></i>Monero block <b>${num(n.monero.height)}</b></span>`);
   if (n.monero && n.monero.tx24) it.push(`<span><i class="x"></i>Monero 24h tx <b>${num(n.monero.tx24)}</b></span>`);
   if (n.solana && n.solana.slot) it.push(`<span><i class="s"></i>Solana slot <b>${num(n.solana.slot)}</b></span>`);
-  if (n.solana && n.solana.tps) it.push(`<span><i class="s"></i>Solana <b>${num(n.solana.tps)} TPS</b>${n.solana.nonVote != null ? ` · ${num(n.solana.nonVote)} non-vote` : ''}</span>`);
+  if (n.solana && n.solana.tps) it.push(`<span><i class="s"></i>Solana <b>${num(n.solana.tps)} TPS</b>${n.solana.nonVote != null && n.solana.nonVote < n.solana.tps ? ` · ${num(n.solana.nonVote)} non-vote` : ''}</span>`);
   it.push('<span><i class="x"></i>Ring size <b>16</b></span>', '<span><i></i>Zcash target <b>75 s</b></span>', '<span><i class="x"></i>Monero target <b>120 s</b></span>');
   $('#mLive').innerHTML = it.join('') + it.join('');
 }
@@ -165,7 +165,8 @@ async function loadNet() {
     tick($('#tSol'), n.sol && n.sol.usd, v => usd(v) + chg(n.sol.ch));
     tick($('#tZh'), n.zcash && n.zcash.height, v => num(v));
     tick($('#tXh'), n.monero && n.monero.height, v => num(v));
-    tick($('#tTps'), n.solana && n.solana.tps, v => num(v) + (n.solana.nonVote != null ? `<small class="nv">${num(n.solana.nonVote)} non-vote</small>` : ''));
+    const nv = n.solana && n.solana.nonVote != null && n.solana.nonVote < n.solana.tps ? n.solana.nonVote : null;   // some RPCs report one number for both
+    tick($('#tTps'), n.solana && n.solana.tps, v => num(v) + (nv != null ? `<small class="nv">${num(nv)} non-vote</small>` : ''));
     if (n.zcash) { BLK.z.t = n.zcash.time || null; BLK.z.h = n.zcash.height; if (n.zcash.height) $('#zH').textContent = num(n.zcash.height); if (n.zcash.tx24 != null) $('#zTx').textContent = num(n.zcash.tx24); if (n.zcash.mempool != null) $('#zMp').textContent = num(n.zcash.mempool) + ' tx'; }
     if (n.monero) { BLK.x.t = n.monero.time || null; BLK.x.h = n.monero.height; if (n.monero.height) $('#xH').textContent = num(n.monero.height); if (n.monero.tx24 != null) $('#xTx').textContent = num(n.monero.tx24); if (n.monero.mempool != null) $('#xMp').textContent = num(n.monero.mempool) + ' tx'; }
     if (n.zec && n.zec.usd) $('#zP').textContent = usd(n.zec.usd);
