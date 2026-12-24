@@ -20,7 +20,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/disp-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/l2p.css?v=3">
+<link rel="stylesheet" href="/assets/css/l2p.css?v=4">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -231,7 +231,7 @@
       <p>Every payment goes to a one-time stealth address, so nobody can see who was paid. RingCT hides the amounts, and Dandelion++ hides which node a transaction came from.</p>
       <p>A view key lets someone see the payments you received without being able to spend them. Mining runs on RandomX, built for ordinary CPUs.</p>
       <div class="blk x" id="xBlk"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="arc" cx="22" cy="22" r="19" pathLength="100"/></svg><div><b>Monero block <em id="xH">—</em></b><span id="xAgo">—</span><small>A block every 2 minutes on average</small></div></div>
-      <dl class="kv" id="xKv"><dt>Ring size</dt><dd>16 (Aug 2022)</dd><dt>Tail emission</dt><dd>0.6 XMR a block</dd><dt>Tx, 24 h</dt><dd id="xTx">—</dd><dt>Mempool</dt><dd id="xMp">—</dd><dt>Price</dt><dd id="xP">—</dd></dl>
+      <dl class="kv" id="xKv"><dt>Ring size</dt><dd>16 (Aug 2022)</dd><dt>Tail emission</dt><dd>0.6 XMR/block</dd><dt>Tx, 24 h</dt><dd id="xTx">—</dd><dt>Mempool</dt><dd id="xMp">—</dd><dt>Price</dt><dd id="xP">—</dd></dl>
     </div>
   </div>
   <div class="body rv">
@@ -456,6 +456,6 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/assets/js/vendor/nacl-fast.min.js"></script>
-<script type="module" src="/assets/js/app.js?v=4"></script>
+<script type="module" src="/assets/js/app.js?v=5"></script>
 </body>
 </html>
