@@ -9,7 +9,9 @@
 <meta property="og:title" content="L2P · Layer to Privacy">
 <meta property="og:description" content="Launch, trade and earn on Solana from wallets nobody can link to you. Shielded through Zcash and Monero.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/assets/img/og.jpg">
+<meta property="og:image" content="https://l2p-seven.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://l2p-seven.vercel.app/">
+<meta name="twitter:image" content="https://l2p-seven.vercel.app/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -438,10 +440,6 @@
     <details><summary>What does it cost?</summary><p>The fee in each NEAR Intents quote, Solana network fees and the price impact of your swaps. The quote shows the exact amount out before you start. L2P adds nothing on top.</p></details>
     <details><summary>What if a hop fails?</summary><p>NEAR Intents refunds a swap it cannot fill to the refund address in the quote, after the quote's deadline. The hop builder shows the status the whole time.</p></details>
     <details><summary>Why isn't Monero live?</summary><p>NEAR Intents carries native ZEC but not XMR, and every XMR swap service we checked needs an account key and has no way to test it from here. The Monero hop goes live when it can be run end to end. Until then, the Monero layer shows its live network only.</p></details>
-    <details><summary>Is this legal?</summary><p>Financial privacy is legal in most countries, and both Zcash and Monero are lawful to hold in most of them. Hiding stolen money or dodging sanctions is not, anywhere. You are responsible for following the law where you live.</p></details>
-    <details><summary>Does a clean link check prove two wallets are unlinked?</summary><p>No. It proves that the checks it runs found nothing: no direct SOL transfer, no shared funder within three hops, no shared counterparty in the newest 40 transactions. Token transfers, timing, amounts and off-chain data can still join wallets. Treat a clean result as the minimum, not the guarantee.</p></details>
-    <details><summary>Can a payer find me through a payment request?</summary><p>The payer sees the ghost the request points at, and can watch it. They do not see your main wallet unless the ghost later sends to it directly. Move what lands through the exit route to Zcash and use a new ghost for the next payment.</p></details>
-    <details><summary>Who is behind it?</summary><p>An independent team. L2P is not affiliated with Zcash, Monero, Solana, pump.fun, NEAR, Jupiter, PumpPortal, Backed, Ondo or any token issuer shown here.</p></details>
   </div>
 </section>
 
