@@ -7,7 +7,7 @@ import { startField } from './field.js?v=5';
 import { drawTrace } from './graph.js?v=5';
 
 // The coin's address and links. Empty until $L2P exists; set ca here and in the pinned post at the same moment.
-const CONFIG = { ca: '', x: '', keeper: '' };
+const CONFIG = { ca: '8y8ho7RP2UyYGL27zVwiYZHdV4WCEwQdYzDaBTLBpump', x: '', keeper: '' };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,7 +25,10 @@ async function api(a, { q = '', body = null } = {}) {
   return j;
 }
 function renderCA() {
-  const box = document.querySelector('#caBox'), ca = box && box.closest('.ca'); if (!ca || !CONFIG.ca) return;
+  if (!CONFIG.ca) return;
+  const h = document.querySelector('#heroCA');
+  if (h) { h.hidden = false; h.querySelector('code').textContent = CONFIG.ca; h.addEventListener('click', () => copy(CONFIG.ca, 'Contract address copied')); }
+  const box = document.querySelector('#caBox'), ca = box && box.closest('.ca'); if (!ca) return;
   ca.classList.add('set');
   ca.innerHTML = `<div><b>$L2P contract address</b><br><span>This address, and no other, is L2P.</span></div><code>${esc(CONFIG.ca)}</code><div class="cab"><button class="btn sm" type="button" id="caCopy">Copy</button><a class="btn sm" href="https://pump.fun/coin/${esc(CONFIG.ca)}" target="_blank" rel="noopener">pump.fun</a><a class="btn sm" href="https://solscan.io/token/${esc(CONFIG.ca)}" target="_blank" rel="noopener">Solscan</a></div>`;
   document.querySelector('#caCopy').addEventListener('click', () => copy(CONFIG.ca, 'Contract address copied'));
