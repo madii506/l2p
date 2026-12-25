@@ -21,6 +21,7 @@
 <link rel="preload" href="/assets/fonts/disp-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/l2p.css?v=4">
+<style>.hca{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:9px 10px 9px 14px;max-width:100%;border:1px solid rgba(244,183,40,.45);border-radius:12px;background:rgba(244,183,40,.06);color:var(--ink);cursor:pointer;text-align:left}.hca span{font:600 11.5px/1 M;letter-spacing:.08em;color:var(--zec);flex:none}.hca code{font:500 12.5px/1.35 M;overflow-wrap:anywhere;min-width:0;flex:1 1 auto}.hca b{font:600 12px/1 T;padding:8px 11px;border-radius:8px;background:var(--zec);color:#140f06;flex:none}.hca:hover{border-color:var(--zec)}</style>
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -62,6 +63,7 @@
     <a class="btn pri" href="#ghost"><span class="dot"></span>Make a ghost wallet</a>
     <a class="btn" href="#public">Trace any wallet</a>
   </div>
+  <button class="hca rv" type="button" id="heroCA" hidden style="--d:240ms" aria-label="Copy the $L2P contract address"><span>$L2P CA</span><code></code><b>Copy</b></button>
   <div class="tape rv" style="--d:280ms" id="tape">
     <div class="z"><span>ZEC</span><b id="tZec">—</b></div>
     <div class="x"><span>XMR</span><b id="tXmr">—</b></div>
@@ -374,7 +376,7 @@
   <span class="bignum" aria-hidden="true">L8</span>
   <div class="lh rv"><span class="ln">L8</span><span class="lt">$L2P</span><span class="lx"></span><span class="lk">public <b>on purpose</b></span></div>
   <h2 data-split>The layer's own <em>coin.</em></h2>
-  <p class="lead2 rv">$L2P launches on pump.fun. Its creator fees are meant for holders, <b>paid in the same assets as L6</b>: a stock, a pre-IPO share and dollar yield, bought with the fees and sent to holders every hour.</p>
+  <p class="lead2 rv">$L2P is live on pump.fun. Its creator fees are meant for holders, <b>paid in the same assets as L6</b>: a stock, a pre-IPO share and dollar yield, bought with the fees and sent to holders every hour.</p>
   <div class="ca rv"><div><b>Contract address</b><br><span>Posted here and in the pinned post at the same moment. Anyone posting one before that is not L2P.</span></div><span class="mono" id="caBox">not live</span></div>
   <div class="basket rv" id="basket">
     <div><span>Stock</span><b>SPYx</b><small id="bSpy">—</small></div>
@@ -387,7 +389,7 @@
     <li class="rv"><b>Holders paid</b><span>Split by balance, sent straight to holder wallets. Nothing to claim, nothing to sign.</span></li>
     <li class="rv"><b>Everything public</b><span>The keeper wallet and every payout transaction are listed here. A missed hour would show.</span></li>
   </ol>
-  <p class="small rv">The keeper switches on with the coin. Until there is a contract address, nothing here pays anyone.</p>
+  <p class="small rv">The keeper is not running yet. Its wallet and every payout will be listed here when it starts; until then, nothing here pays anyone.</p>
 </section>
 
 <!-- L8 -->
@@ -456,6 +458,6 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/assets/js/vendor/nacl-fast.min.js"></script>
-<script type="module" src="/assets/js/app.js?v=5"></script>
+<script type="module" src="/assets/js/app.js?v=6"></script>
 </body>
 </html>
